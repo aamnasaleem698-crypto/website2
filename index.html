@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Problems and Issues in Education in Pakistan</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: #f8f9fa; color: #333; line-height: 1.6; }
+        header { 
+            background: linear-gradient(rgba(0,123,255,0.9), rgba(0,123,255,0.9)), 
+                        url('https://i.dawn.com/primary/2024/09/0816454862e41fd.jpg') center/cover no-repeat; 
+            color: white; 
+            padding: 120px 20px; 
+            text-align: center; 
+            position: relative;
+        }
+        /* NUML Logo Styling */
+        .numl-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: bounceIn 1s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        header h1 { font-size: 3.5rem; margin: 0; }
+        header p { font-size: 1.3rem; margin-top: 10px; }
+        nav { 
+            background: #343a40; 
+            padding: 15px 0; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        nav a { 
+            color: white; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 1.1rem; 
+            transition: color 0.3s; 
+        }
+        nav a:hover { color: #007bff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        section { margin-bottom: 80px; }
+        h2 { 
+            text-align: center; 
+            color: #007bff; 
+            font-size: 2.5rem; 
+            margin-bottom: 50px; 
+            position: relative; 
+        }
+        h2::after { 
+            content: ''; 
+            width: 100px; 
+            height: 4px; 
+            background: #007bff; 
+            display: block; 
+            margin: 20px auto 0; 
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        .card { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+            overflow: hidden; 
+            transition: all 0.4s ease; 
+        }
+        .card:hover { 
+            transform: translateY(-15px); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+        }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .card-body h3 { color: #007bff; margin-top: 0; }
+        .testimonial { 
+            background: #e9ecef; 
+            padding: 30px; 
+            border-radius: 12px; 
+            text-align: center; 
+            font-style: italic; 
+        }
+        .testimonial img { 
+            border-radius: 50%; 
+            width: 90px; 
+            height: 90px; 
+            object-fit: cover; 
+            margin-bottom: 15px; 
+            border: 4px solid #007bff; 
+        }
+        .testimonial p { font-size: 1.1rem; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 1s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Video Styling */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Review Form Styles */
+        .review-form { 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+        }
+        .review-form input, 
+        .review-form textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            font-family: 'Poppins', sans-serif; 
+            box-sizing: border-box; 
+        }
+        .review-form button { 
+            background: #007bff; 
+            color: white; 
+            padding: 12px 30px; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: 600; 
+        }
+        .stars { font-size: 2rem; color: #ccc; cursor: pointer; transition: color 0.2s; }
+        .stars.filled { color: #ffd700; }
+
+        /* Footer Styles - Enhanced */
+        footer { background: #343a40; color: white; padding: 50px 20px 30px; }
+        .footer-content { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            text-align: left; 
+        }
+        .footer-contact { flex: 1; min-width: 300px; margin-bottom: 20px; }
+        .footer-contact p { margin: 10px 0; font-size: 1rem; }
+        .footer-contact i { margin-right: 10px; color: #007bff; }
+        .footer-project { 
+            flex: 1; 
+            min-width: 250px; 
+            margin: 0 20px; 
+            text-align: center;
+            border-left: 2px solid #007bff;
+            padding-left: 20px;
+        }
+        .footer-project h4 { color: #007bff; margin-bottom: 15px; font-size: 1.3rem; }
+        .footer-project p { margin: 8px 0; font-size: 1rem; }
+        .social-icons { text-align: center; margin: 20px 0; flex: 1; min-width: 200px; }
+        .social-icons a { 
+            color: white; 
+            font-size: 1.8rem; 
+            margin: 0 15px; 
+            transition: all 0.3s ease; 
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        .social-icons a:hover { 
+            color: #007bff; 
+            background: #007bff;
+            transform: translateY(-3px);
+        }
+        .footer-bottom { 
+            text-align: center; 
+            margin-top: 40px; 
+            font-size: 0.9rem; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            padding-top: 25px; 
+        }
+
+        /* Super Responsive Design - Perfect on ALL devices! */
+        @media (max-width: 768px) {
+            .numl-logo { width: 70px; height: 70px; top: 15px; right: 15px; }
+            header { padding: 80px 15px; }
+            header h1 { font-size: 2.3rem; }
+            header p { font-size: 1.1rem; }
+            nav a { 
+                display: block; 
+                margin: 12px 0; 
+                font-size: 1.15rem; 
+            }
+            .container { padding: 40px 15px; }
+            h2 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+            .card img { height: 200px; }
+            .review-form { padding: 20px; margin: 20px auto; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .footer-project { border-left: none; border-top: 2px solid #007bff; padding: 20px 0 0 0; margin: 20px 0; }
+            .social-icons { margin: 30px 0; order: -1; }
+            .video-container { margin: 20px -15px; border-radius: 0; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            header h1 { font-size: 3rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .numl-logo { width: 80px; height: 80px; }
+        }
+
+        /* Extra Mobile Optimizations */
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.9rem; }
+            .footer-contact p { font-size: 0.95rem; }
+            nav a { font-size: 1rem; margin: 10px 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="animate__animated animate__fadeIn">
+        <!-- NUML Logo Added Here! 🌟 -->
+        <img src="https://www.numl.edu.pk/images/logo.png" alt="National University of Modern Languages (NUML)" class="numl-logo" onerror="this.src='https://via.placeholder.com/90x90/007bff/ffffff?text=NUML'">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Problems and Issues in Education in Pakistan</h1>
+            <p class="animate__animated animate__fadeInUp">Raising Awareness • Seeking Solutions • Building a Better Future (2025)</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#home" onclick="showPage('home')">Home</a>
+        <a href="#about" onclick="showPage('about')">About Us</a>
+        <a href="#issues" onclick="showPage('issues')">Issues</a>
+        <a href="#articles" onclick="showPage('articles')">Articles</a>
+        <a href="#events" onclick="showPage('events')">Events</a>
+        <a href="#teachers" onclick="showPage('teachers')">Teachers</a>
+        <a href="#resources" onclick="showPage('resources')">Resources</a>
+        <a href="#reviews" onclick="showPage('reviews')">Public Reviews</a>
+        <a href="#contact" onclick="showPage('contact')">Contact</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Home Page (Unchanged - Perfect!) -->
+        <div id="home" class="page active">
+            <section>
+                <h2>Welcome to Our Platform</h2>
+                <p style="text-align:center; font-size:1.2rem; max-width:800px; margin:0 auto 50px;">
+                    This website highlights the critical challenges facing Pakistan's education system in 2025 and explores possible solutions for a brighter future.
+                </p>
+
+                <!-- Key Statistics -->
+                <h2 style="font-size:2rem;">Key Statistics (2025)</h2>
+                <p style="text-align:center; margin-bottom:50px;">Understanding the scale of the challenge through data</p>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://media.cnn.com/api/v1/images/stellar/prod/pakistan-ed.png?q=w_4083,h_2296,x_0,y_100,c_crop/w_800" alt="Out-of-school children infographic">
+                        <div class="card-body">
+                            <h3>Out-of-School Children Crisis</h3>
+                            <p>Over 25 million children remain out of school – one of the highest rates worldwide.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikFd-qq8CQPNKEmtLhQNY-0APYO_ZGX0I1R1zvzvlI7NZ02aN3xJyf3Xox-kwFHp1GCYpaqZnQoNMkyABq_FND5uQ3jv16POke4-ThGuRxAeVkFEkzv3j3yG1ni8u50vJb4_yBO6rVFNdx/w1200-h630-p-k-no-nu/Pakistan+Education+Budget.png" alt="Education budget chart">
+                        <div class="card-body">
+                            <h3>Low Budget Allocation</h3>
+                            <p>Education spending remains below 3% of GDP, far short of global recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Major Issues -->
+                <h2 style="font-size:2rem; margin-top:80px;">Major Issues Highlighted</h2>
+                <div class="grid">
+                    <div class="card animate__animated animate__fadeInLeft">
+                        <img src="https://assets.thenewhumanitarian.org/s3fs-public/pakistan-ghostschools-3.jpg" alt="Poor school building">
+                        <div class="card-body">
+                            <h3>Poor Infrastructure</h3>
+                            <p>Thousands of schools lack basic facilities or remain damaged from natural disasters.</p>
+                        </div>
+                    </div>
+                    <div class="card animate__animated animate__fadeInUp">
+                        <img src="https://media.licdn.com/dms/image/v2/C5112AQFmI_8df4Jcow/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1568697237335?e=2147483647&v=beta&t=9Ce1AQc2T1FYkxmf6Kjp3h2TZ4zjdTrvxBuAG6Vbysk" alt="Girls education barrier">
+                        <div class="card-body">
+                            <h3>Gender Disparity</h3>
+                            <p>Cultural and safety barriers continue to limit girls' access to education, especially in rural areas.</p>
+                        </div>
+                    </div>
+                    <div class="card animate__animated animate__fadeInRight">
+                        <img src="https://i.dawn.com/primary/2021/07/60edcde76638d.jpg" alt="Children learning happily">
+                        <div class="card-body">
+                            <h3>Our Hope for the Future</h3>
+                            <p>With collective effort and reforms, every child can have access to quality education.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div style="text-align:center; margin-top:80px;">
+                    <h2>Join Us in Creating Change</h2>
+                    <p style="font-size:1.2rem; max-width:800px; margin:0 auto 30px;">
+                        Explore the sections, read the articles, and help spread awareness for education reform in Pakistan.
+                    </p>
+                    <a href="#issues" onclick="showPage('issues')" style="background:#007bff; color:white; padding:15px 30px; border-radius:50px; text-decoration:none; font-weight:600; font-size:1.1rem;">
+                        Learn More About the Issues
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Us Page (Unchanged) -->
+        <div id="about" class="page">
+            <section>
+                <h2>About Us</h2>
+                <p style="text-align:center; max-width:900px; margin:0 auto 50px; font-size:1.2rem;">
+                    This platform is dedicated to raising awareness about education challenges in Pakistan. Created in 2025 to inform, inspire action, and support reforms.
+                </p>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://pk.usembassy.gov/wp-content/uploads/sites/147/2023/10/A89A8867-750x450-1.jpg" alt="Team collaboration">
+                        <div class="card-body">
+                            <h3>Our Mission</h3>
+                            <p>To highlight issues and promote meaningful change in education.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://png.pngtree.com/thumb_back/fh260/background/20240914/pngtree-diverse-group-of-students-studying-in-a-library-with-open-books-image_16203293.jpg" alt="Students learning">
+                        <div class="card-body">
+                            <h3>Our Vision</h3>
+                            <p>Quality education accessible to every child in Pakistan.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Issues Page (Unchanged) -->
+        <div id="issues" class="page">
+            <section>
+                <h2>Major Education Issues (2025)</h2>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://galluppakistandigitalanalytics.com/wp-content/uploads/2025/05/Out-of-School-Children-Pakistan.png" alt="Out of school stats">
+                        <div class="card-body">
+                            <h3>Out-of-School Children</h3>
+                            <p>More than 25 million children aged 5-16 are not enrolled.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://i.tribune.com.pk/media/images/589278-gostschool-1376326310/589278-gostschool-1376326310.jpg" alt="Ghost school">
+                        <div class="card-body">
+                            <h3>Poor Infrastructure</h3>
+                            <p>Ghost schools and flood-damaged buildings remain a major problem.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://media.licdn.com/dms/image/v2/C5112AQFmI_8df4Jcow/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1568697237335?e=2147483647&v=beta&t=9Ce1AQc2T1FYkxmf6Kjp3h2TZ4zjdTrvxBuAG6Vbysk" alt="Girls education">
+                        <div class="card-body">
+                            <h3>Gender Inequality</h3>
+                            <p>Girls' enrollment lags far behind boys in many regions.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.ctfassets.net/0oan5gk9rgbh/37RQysoLxffBtpLhinyhXN/020e5c455ad95364a3290077e14b9b96/Image_01__1_.png" alt="Overcrowded class">
+                        <div class="card-body">
+                            <h3>Overcrowded Classrooms</h3>
+                            <p>High student-teacher ratios affect learning quality.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Articles Page (Unchanged) -->
+        <div id="articles" class="page">
+            <section>
+                <h2>Latest Articles & Insights</h2>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://media.licdn.com/dms/image/v2/D4E12AQGMbfIc5j29Qg/article-cover_image-shrink_720_1280/B4EZhpJ63qHIAI-/0/1754110882824?e=2147483647&v=beta&t=gzp87Bxuz7zdazYaPfsgvkdgIsK5JsYIyc9kzBgsogM" alt="Education crisis article">
+                        <div class="card-body">
+                            <h3>The Silent Education Crisis</h3>
+                            <p>Deep dive into ongoing challenges and systemic failures.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.shutterstock.com/image-photo/good-bad-reforms-symbol-concept-260nw-2413138967.jpg" alt="Reform efforts">
+                        <div class="card-body">
+                            <h3>Hope Through Reforms</h3>
+                            <p>Positive initiatives making a difference.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Events Page (Unchanged) -->
+        <div id="events" class="page">
+            <section>
+                <h2>Recent Events & Reforms</h2>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://www.un.org/sites/un2.un.org/files/2022/05/education-summit-main.jpg" alt="Conference">
+                        <div class="card-body">
+                            <h3>National Education Summit</h3>
+                            <p>Key discussions on policy changes.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.app.com.pk/wp-content/uploads/2025/11/education.jpg" alt="UNESCO event">
+                        <div class="card-body">
+                            <h3>UNESCO Partnership</h3>
+                            <p>International support for local reforms.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Teachers Page (Unchanged) -->
+        <div id="teachers" class="page">
+            <section>
+                <h2>Challenges Faced by Teachers</h2>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://www.aljazeera.com/wp-content/uploads/2014/01/201412712512182286_8.jpeg" alt="Teachers in classroom">
+                        <div class="card-body">
+                            <h3>Teacher Shortage</h3>
+                            <p>Lack of qualified educators, especially in rural areas.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.shutterstock.com/image-photo/cheerful-young-female-teacher-working-260nw-2500667071.jpg" alt="Training session">
+                        <div class="card-body">
+                            <h3>Training & Support</h3>
+                            <p>Need for better professional development.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Resources Page - VIDEO REPLACED & SHORTENED 🎥 -->
+        <div id="resources" class="page">
+            <section>
+                <h2>Recommended Resources</h2>
+                <p style="text-align:center; max-width:900px; margin:0 auto 50px; font-size:1.2rem;">
+                    Essential resources and multimedia content about Pakistan's education crisis.
+                </p>
+                
+                <!-- Updated Educational Video -->
+                <h3 style="text-align:center; color:#007bff; margin-bottom:30px;">📹 Must-Watch: Problems and Issues in Education in Pakistan</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/ABEkjLzsSHk?start=72" title="Problems and Issues in Education in Pakistan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p style="text-align:center; font-style:italic; margin-top:20px; color:#666;">
+                    *A detailed overview of the major challenges in Pakistan's education system. Highly relevant and informative!*
+                </p>
+
+                <div class="grid" style="margin-top:60px;">
+                    <div class="card">
+                        <img src="https://m.media-amazon.com/images/I/81i6rhPk9tL.jpg" alt="I Am Malala book">
+                        <div class="card-body">
+                            <h3>I Am Malala</h3>
+                            <p>Inspiring story of the fight for girls' education.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://m.media-amazon.com/images/I/711fqZrTd2L._AC_UF1000,1000_QL80_.jpg" alt="Education report">
+                        <div class="card-body">
+                            <h3>ADB Education Assessment</h3>
+                            <p>Comprehensive report on Pakistan's education sector.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Public Reviews Page (Unchanged - Perfect!) -->
+        <div id="reviews" class="page">
+            <section>
+                <h2>Public Reviews & Feedback</h2>
+                <p style="text-align:center; max-width:900px; margin:0 auto 50px; font-size:1.2rem;">
+                    Share your thoughts about this website and help us improve. Read what others are saying!
+                </p>
+
+                <!-- Review Submission Form -->
+                <div class="review-form">
+                    <h3 style="text-align:center; color:#007bff;">Leave a Review</h3>
+                    <form id="reviewForm">
+                        <input type="text" id="reviewerName" placeholder="Your Name" required>
+                        <input type="email" id="reviewerEmail" placeholder="Your Email (optional)">
+                        <div style="text-align:center; margin:20px 0;">
+                            <label>Rate the Website:</label><br>
+                            <span class="stars" onclick="setRating(1)">★</span>
+                            <span class="stars" onclick="setRating(2)">★</span>
+                            <span class="stars" onclick="setRating(3)">★</span>
+                            <span class="stars" onclick="setRating(4)">★</span>
+                            <span class="stars" onclick="setRating(5)">★</span>
+                            <input type="hidden" id="rating" value="0" required>
+                        </div>
+                        <textarea id="reviewMessage" rows="5" placeholder="Your Review Message" required></textarea>
+                        <div style="text-align:center;">
+                            <button type="submit">Submit Review</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Reviews -->
+                <h2 style="margin-top:80px;">What Visitors Are Saying</h2>
+                <div class="grid">
+                    <div class="testimonial">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Reviewer">
+                        <p>"This website opened my eyes to the real issues in our education system. Excellent work!"</p>
+                        <p><strong>— Ahmed, Lahore</strong></p>
+                    </div>
+                    <div class="testimonial">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Reviewer">
+                        <p>"Very informative and beautifully designed. The images make the problems feel real."</p>
+                        <p><strong>— Sara, Teacher</strong></p>
+                    </div>
+                    <div class="testimonial">
+                        <img src="https://randomuser.me/api/portraits/men/68.jpg" alt="Reviewer">
+                        <p>"Great resource for awareness. Please keep updating with new data!"</p>
+                        <p><strong>— Khalid, Parent</strong></p>
+                    </div>
+                </div>
+
+                <!-- New Reviews Will Appear Here -->
+                <div id="newReviews" class="grid" style="margin-top:50px;"></div>
+            </section>
+        </div>
+
+        <!-- Contact Page - EMAIL REPLACED! ✅ -->
+        <div id="contact" class="page">
+            <section>
+                <h2>Contact Us</h2>
+                <p style="text-align:center; font-size:1.2rem;">Have feedback, suggestions, or want to contribute? Get in touch!</p>
+                <div style="max-width:600px; margin:40px auto; background:white; padding:30px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.1);">
+                    <p><strong><i class="fas fa-link"></i> Website:</strong> <a href="https://aamnasaleem698-crypto.github.io/website/" target="_blank" style="color:#007bff; text-decoration:none;">https://aamnasaleem698-crypto.github.io/website/</a></p>
+                    <p><strong><i class="fas fa-map-marker-alt"></i> Location:</strong> Pakistan</p>
+                    <p>We welcome collaboration and contributions to improve this platform.</p>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- Enhanced Footer with Project Details! 🌟 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-contact">
+                <h4 style="color:#007bff; margin-bottom:15px;"><i class="fas fa-headset"></i> Get In Touch</h4>
+                <p><i class="fas fa-phone"></i> <strong>Contact No:</strong> +92 321 3202609</p>
+                <p><i class="fas fa-link"></i> <strong>Website:</strong> <a href="https://aamnasaleem698-crypto.github.io/website/" style="color:#007bff;">aamnasaleem698-crypto.github.io/website/</a></p>
+                <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Karachi, Pakistan</p>
+            </div>
+            
+            <!-- Project Details Added! -->
+            <div class="footer-project">
+                <h4><i class="fas fa-graduation-cap"></i> Project Details</h4>
+                <p><strong>Supervisor:</strong><br>Sir Faraz</p>
+                <p><strong>Submitted/Made by:</strong><br><span style="color:#007bff; font-weight:600;">Amna</span></p>
+                <p><strong>Institution:</strong><br>National University Of Modern Languages (NUML)</p>
+            </div>
+            
+            <div class="social-icons">
+                <a href="https://facebook.com" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://x.com" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://linkedin.com" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://youtube.com" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Problems and Issues in Education in Pakistan | <strong>Proudly Made by Amna</strong> | National University of Modern Languages (NUML)</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Star Rating System
+        let currentRating = 0;
+        function setRating(rate) {
+            currentRating = rate;
+            document.getElementById('rating').value = rate;
+            const stars = document.querySelectorAll('.stars');
+            stars.forEach((star, index) => {
+                if (index < rate) {
+                    star.classList.add('filled');
+                } else {
+                    star.classList.remove('filled');
+                }
+            });
+        }
+
+        // Form Submission - Add Review Locally
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewerName').value.trim();
+            const message = document.getElementById('reviewMessage').value.trim();
+            if (currentRating === 0) {
+                alert('Please select a star rating! ⭐');
+                return;
+            }
+            if (name === '' || message === '') {
+                alert('Please fill in your name and message. Naam aur review likho! ✍️');
+                return;
+            }
+
+            const newReview = document.createElement('div');
+            newReview.className = 'testimonial animate__animated animate__fadeIn';
+            newReview.innerHTML = `
+                <img src="https://randomuser.me/api/portraits/lego/${Math.floor(Math.random()*10)}.jpg" alt="Reviewer">
+                <p>"${message}"</p>
+                <p><strong>— ${name}</strong> (${'★'.repeat(currentRating)})</p>
+            `;
+            document.getElementById('newReviews').prepend(newReview);
+
+            this.reset();
+            currentRating = 0;
+            setRating(0);
+            alert('Shukriya! 🎉 Aapka review add ho gaya! Thank you for your review!');
+        });
+
+        // Load Home by default
+        window.onload = () => showPage('home');
+    </script>
+
+</body>
+
+</html>
